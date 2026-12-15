@@ -1,5 +1,10 @@
 #!/bin/bash
-
+#Author: M Adnan
+#Date: 14/12/2026
+#THIS SCRIPT MONITORS DISK ALERT
+#There are different approaches for this but I have used pipe and AWK 
+#This command displays the current disk usage and I have used a pipe here to connect the output and used awk command. 
+#AWK can be changed according the requirement example {print $6 "**more-space**" $more-columns 
 df -h | awk 'NR>1 {print $5 " " $1}' | while read output;
 do
         usage=$(echo "$output" | awk '{print $1}' | cut -d'%' -f1)
